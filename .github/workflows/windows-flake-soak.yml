@@ -22,7 +22,6 @@ on:
           - full-shard-2
           - member-residency
           - custody-recovery
-          - packaged-reload
       iterations:
         description: Number of identical iterations to run
         required: true
@@ -150,12 +149,6 @@ jobs:
               }
             )
             "senpi-overflow" = @()
-            "packaged-reload" = @(
-              [ordered]@{
-                Phase = "test"
-                Arguments = [string[]]@("test", "packages/omo-senpi/src/components/ultrawork/ultrawork-packaged-reload.test.ts", "packages/omo-senpi/src/components/ultrawork/packaged-reload-cleanup.test.ts")
-              }
-            )
             "custody-recovery" = @(
               [ordered]@{
                 Phase = "test"
